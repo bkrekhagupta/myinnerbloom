@@ -24,6 +24,7 @@ export type Database = {
           name: string
           pathway: string
         }
+        ComputedFields: never
         Insert: {
           availability?: string
           created_at?: string
