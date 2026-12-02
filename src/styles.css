@@ -163,9 +163,10 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; }
 .bloom-mark { width: 45px; height: 45px; stroke: var(--gold); stroke-width: 1.05; }
 .brand-name { font-family: var(--font-display); font-size: 30px; line-height: 1.1; display: block; }
 .brand-tagline { display: block; font-size: 7px; letter-spacing: 0.19em; margin-top: 7px; }
-.hero { position: relative; min-height: 650px; overflow: hidden; display: flex; align-items: center; }
-.hero-image { position: absolute; inset: 0; height: 100%; width: 100%; object-fit: cover; object-position: center; }
-.hero-content { position: relative; z-index: 1; padding-block: 74px 82px; }
+.hero { position: relative; min-height: 650px; overflow: hidden; display: flex; align-items: center; background: var(--background); }
+.hero-image { position: absolute; inset: 0 0 0 auto; height: 100%; width: 44%; object-fit: cover; object-position: center 25%; }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, var(--background) 0%, var(--background) 42%, color-mix(in oklch, var(--background) 72%, transparent) 56%, transparent 74%); pointer-events: none; }
+.hero-content { position: relative; z-index: 2; padding-block: 74px 82px; padding-right: 44%; }
 /* In @layer components so a Tailwind text-* utility (e.g. the light eyebrow on the
    dark discovery panel) can still override the default cosmic-purple label colour. */
 @layer components {
@@ -177,7 +178,7 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; }
 .hero-body { max-width: 410px; font-size: 13px; line-height: 1.9; color: var(--muted-foreground); margin-top: 17px; }
 .hero-actions { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-reassurance { max-width: 420px; margin-top: 20px; font-size: 10px; line-height: 1.8; color: var(--muted-foreground); }
-.hero-bottom { position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%); color: var(--primary); }
+.hero-bottom { position: absolute; z-index: 3; bottom: 22px; left: 50%; transform: translateX(-50%); color: var(--primary); }
 .section-space { padding-block: 85px; }
 .section-heading { font-family: var(--font-display); font-size: 46px; line-height: 1.16; font-weight: 400; margin-top: 17px; }
 .section-heading em { color: var(--violet); font-weight: 400; }
@@ -205,9 +206,9 @@ a:focus-visible { outline: 2px solid var(--ring); outline-offset: 6px; }
  .brand-name { font-size: 26px; }
  .bloom-mark { width: 39px; height: 39px; }
  .hero { min-height: 730px; align-items: flex-start; }
- .hero-image { object-position: 58% center; opacity: 0.55; }
- .hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, color-mix(in oklch, var(--background) 70%, transparent), transparent); }
- .hero-content { padding-block: 52px 75px; z-index: 2; }
+ .hero-image { inset: 0; width: 100%; object-position: center 24%; opacity: 0.32; }
+ .hero::before { background: linear-gradient(180deg, color-mix(in oklch, var(--background) 94%, transparent) 0%, color-mix(in oklch, var(--background) 88%, transparent) 58%, color-mix(in oklch, var(--background) 70%, transparent) 100%); }
+ .hero-content { padding-block: 52px 75px; padding-right: 0; }
  .hero-title { font-size: 60px; margin-top: 22px; }
  .hero-subtitle { font-size: 25px; max-width: 340px; }
  .hero-body { max-width: 335px; }

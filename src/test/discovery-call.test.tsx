@@ -26,7 +26,7 @@ describe("Meet Your Guide portrait", () => {
     const portrait = screen.getByRole("img", { name: "Rekha Devi Gupta, founder of Inner Bloom" });
 
     expect(portrait).toHaveAttribute("src", expect.stringContaining("rekha-portrait.jpg"));
-    expect(portrait).toHaveAttribute("width", "841");
-    expect(portrait).toHaveAttribute("height", "1051");
+    expect(portrait).toHaveAttribute("width", "546");
+    expect(portrait).toHaveAttribute("height", "704");
   });
 });

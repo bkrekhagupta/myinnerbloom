@@ -5,7 +5,7 @@ import { BloomShell } from '@/components/bloom-shell';
 import { FeelSeen, ApproachSection, OfferingsSection, AboutSection, DiscoverySection } from '@/components/bloom-sections';
 import { DiscoveryCallLink } from '@/components/discovery-call-link';
 import { pageMeta } from '@/lib/page-meta';
-import sanctuary from '@/assets/inner-bloom-sanctuary.jpg';
+import rekhaPortrait from '@/assets/rekha-portrait.jpg.asset.json';
 
 export const Route = createFileRoute('/')({
   head: () => pageMeta('Inner Bloom — Come Home to Yourself', 'Transformational mindset coaching with Rekha Devi Gupta. Understand your patterns, reframe your stories, and grow at your own pace.'),
@@ -15,7 +15,7 @@ export const Route = createFileRoute('/')({
 function Index() {
   return <BloomShell><>
     <section className="hero" aria-labelledby="hero-title">
-      <img src={sanctuary} alt="" className="hero-image" width={1920} height={1024} fetchPriority="high" />
+      <img src={rekhaPortrait.url} alt="Rekha Devi Gupta, founder of Inner Bloom" className="hero-image" width={546} height={704} fetchPriority="high" />
       <div className="page-width hero-content"><p className="eyebrow">INNER BLOOM · TRANSFORMATIONAL MINDSET COACHING</p>
         <h1 id="hero-title" className="hero-title">Come Home<br />to <em>Yourself.</em></h1>
         <p className="hero-subtitle">Understand the stories that shape you.<br />Discover the freedom to write a new one.</p>
